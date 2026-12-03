@@ -5,6 +5,7 @@ import { caseStudies, caseStudyBySlug } from '@/content/work';
 import { profile } from '@/content/profile';
 import { ArrowIcon, BrowserFrame, Chips, ExternalIcon, JsonLd } from '@/components/ui';
 import { FlowDiagram } from '@/components/FlowDiagram';
+import { MarkasVideo } from '@/components/MarkasVideo';
 import { MorphTitle, PageTransition } from '@/components/PageTransition';
 import { caseStudyJsonLd, jsonLdString, workTitle } from '@/lib/seo';
 
@@ -98,10 +99,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </ol>
           </section>
 
-          <section aria-labelledby="visual">
+          <section aria-labelledby="visual" className="space-y-6">
             <h2 id="visual" className="sr-only">
               {c.visual.kind === 'flow' ? 'How it works' : 'Screenshot'}
             </h2>
+            {c.media ? <MarkasVideo video={c.media.video} poster={c.media.poster} alt={c.media.alt} caption={c.media.caption} priority /> : null}
             {c.visual.kind === 'flow' ? (
               <FlowDiagram steps={c.visual.steps} caption={c.visual.caption} />
             ) : (

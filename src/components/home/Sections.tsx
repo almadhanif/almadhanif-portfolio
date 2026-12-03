@@ -7,6 +7,7 @@ import { awards, certifications, otherWork, skills } from '@/content/more';
 import { ArrowIcon, Chips, ExternalIcon, SectionHeader, ShowcaseImage, SkillIcon } from '@/components/ui';
 import { DownloadIcon } from '@/components/Nav';
 import { MorphTitle } from '@/components/PageTransition';
+import { MarkasVideo } from '@/components/MarkasVideo';
 
 const wrap = 'mx-auto max-w-6xl px-5 sm:px-8';
 
@@ -34,12 +35,46 @@ export function About() {
   );
 }
 
+function FeaturedCase({ c }: { c: (typeof caseStudies)[number] }) {
+  if (!c.media) return null;
+  return (
+    <article className="reveal card mb-6 grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+      <div>
+        <p className="eyebrow">Multi-agent AI · beyond RAG</p>
+        <MorphTitle slug={c.slug}>
+          <h3 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-title sm:text-[32px]">{c.title}</h3>
+        </MorphTitle>
+        <p className="mt-4 text-[16px] leading-relaxed text-muted">{c.summary}</p>
+        <ul className="check mt-5 text-[15px]">
+          {c.decisions.slice(0, 3).map((d) => (
+            <li key={d.title}>
+              <span>
+                <b>{d.title}.</b> {d.body.split('. ')[0].replace(/\.$/, '')}.
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <Chips items={c.stack.slice(0, 6)} />
+          <Link href={`/work/${c.slug}`} transitionTypes={['nav-forward']} className="inline-flex items-center gap-1.5 text-[14.5px] font-bold text-accent">
+            Read case study <ArrowIcon />
+          </Link>
+        </div>
+      </div>
+      <MarkasVideo video={c.media.video} poster={c.media.poster} alt={c.media.alt} caption="Markas, the ops center: each desk is an agent. Simulated events." />
+    </article>
+  );
+}
+
 export function Work() {
+  const featured = caseStudies.find((c) => c.featured);
+  const others = caseStudies.filter((c) => !c.featured);
   return (
     <section aria-labelledby="work" className={`${wrap} pt-24`}>
       <SectionHeader num="02" a="Selected" b="work" id="work" />
+      {featured ? <FeaturedCase c={featured} /> : null}
       <ul className="grid gap-5 md:grid-cols-2">
-        {caseStudies.map((c) => (
+        {others.map((c) => (
           <li key={c.slug} className="reveal">
             <Link
               href={`/work/${c.slug}`}

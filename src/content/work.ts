@@ -18,10 +18,75 @@ export type CaseStudy = {
   results: string[];
   stack: string[];
   visual: { kind: 'shot'; src: string; url: string; alt: string } | { kind: 'flow'; caption: string; steps: FlowStep[] };
+  /** Klip loop + poster (mis. demo Markas); tampil di atas `visual` di halaman studi kasus. */
+  media?: { video: string; poster: string; alt: string; caption: string };
+  /** Tampil sebagai kartu unggulan di beranda, bukan di grid biasa. */
+  featured?: boolean;
   live?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'solvara-ai-workforce',
+    title: 'Solvara AI Workforce: a multi-agent sales team',
+    client: 'Solvara (own platform)',
+    cc: 'ID',
+    period: '2026',
+    role: 'Founder · architecture, agents runtime & sales API',
+    summary:
+      'Seven AI agents that handle WhatsApp sales follow-up end to end — guarded on both ends, human-approved, wired into the CRM, and watchable in a live 2D office.',
+    metrics: [
+      { value: '7', label: 'specialist agents, one orchestrator' },
+      { value: '170', label: 'red-team scenarios in the guard suite' },
+      { value: '100%', label: 'outgoing messages human-approved' },
+    ],
+    context:
+      'Solvara’s sales team follows up leads over WhatsApp, then re-types the outcome into the CRM and hunts for the right brochure or price. AI Workforce takes that loop on as a team of narrow agents that draft replies, log the CRM, attach the right material and research prospects — while the salesperson stays in charge.',
+    problem:
+      'One LLM answering customers directly is hard to trust: it can be prompt-injected, invent a price or leak internals. I wanted the opposite of a chatbot — small agents with hard gates, a human sign-off, and a cost ceiling.',
+    decisions: [
+      {
+        title: 'Narrow agents, one orchestrator',
+        body: 'ATLAS plans each case as a route. CLIO writes the CRM, ALEXANDRIA fetches approved material, MERCURY drafts the chat reply and ORION researches prospects. GUARDIAN audits every step and meters spend.',
+      },
+      {
+        title: 'Guards on both ends, not a prompt',
+        body: 'POLARIS screens inbound messages with rules first and a small model only when something looks off. Outbound is checked by deterministic code, with per-deploy canary tokens and a 170-scenario red-team suite.',
+      },
+      {
+        title: 'Humans approve, the CRM verifies',
+        body: 'Drafts land in a WhatsApp-style inbox for the salesperson to approve, edit or take over. Every CRM write needs an approval token signed by the sales API, so an agent can’t change a lead on its own.',
+      },
+      {
+        title: 'Cost and model are policy',
+        body: 'Haiku handles routine turns and Sonnet handles negotiation. A monthly budget throttles then stops agents at 70 / 90 / 100%, and one LLM interface runs on the Agent SDK locally and the Messages API in production.',
+      },
+    ],
+    results: [
+      'Markas, an ops-center view where each agent is a desk and a case shows up as work lines moving between them, rendered at about 60 fps. The preview here runs on simulated events.',
+      'WhatsApp webhook with signature checks, idempotent message IDs, a flood mode and a salesperson inbox updated over SSE.',
+      'Built across the agents runtime, the sales API and the dashboard — each stage shipped with E2E tests, a code review and a security review.',
+    ],
+    stack: ['Python', 'FastAPI', 'Claude API', 'Agent SDK', 'PostgreSQL', 'Redis', 'WhatsApp Cloud API', 'Express', 'Next.js', 'Playwright'],
+    visual: {
+      kind: 'flow',
+      caption: 'One WhatsApp message, from inbound guard to a human-approved reply and a verified CRM update.',
+      steps: [
+        { title: 'WhatsApp in', note: 'Signed webhook, deduplicated, stored' },
+        { title: 'POLARIS guard', note: 'Rules, then a small model if suspicious' },
+        { title: 'ATLAS plans', note: 'Picks the route and the agents it needs' },
+        { title: 'Agents work', note: 'CLIO · ALEXANDRIA · MERCURY · ORION' },
+        { title: 'Human approves', note: 'Outbound check, then send and audit' },
+      ],
+    },
+    media: {
+      video: '/video/markas-demo.webm',
+      poster: '/img/markas-workforce.webp',
+      alt: 'Markas, the Solvara AI Workforce operations center: a 2D office where each AI agent sits at a desk and work lines move between them as a case progresses (simulated events)',
+      caption: 'Markas, the ops center, running its demo mode: every desk is an agent and every line is a case moving between them. Simulated events.',
+    },
+    featured: true,
+  },
   {
     slug: 'ai-assist-funnel-builder',
     title: 'AI Assist for a telehealth funnel builder',

@@ -43,7 +43,7 @@ function study(c) {
   <div class="foot">${c.metrics.map((m) => `<div class="stat"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>`;
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 const jobs = [['home', home()], ...caseStudies.map((c) => [c.slug, study(c)])];
 for (const [name, body] of jobs) {

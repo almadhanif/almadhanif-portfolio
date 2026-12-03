@@ -1,10 +1,11 @@
-// QA visual: screenshot halaman penuh (desktop & HP, terang & gelap) ke qa/. Pakai: node scripts/qa-shots.mjs [baseUrl]
+// QA visual: screenshot halaman penuh (desktop & HP, terang & gelap). Pakai: node scripts/qa-shots.mjs [baseUrl] [outDir] [path,path,...]
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 const base = process.argv[2] || 'http://localhost:3030';
-const pages = ['/', '/work/ai-assist-funnel-builder', '/work/solvara-reserva', '/cv'];
-mkdirSync('qa', { recursive: true });
-const browser = await chromium.launch();
+const OUT = process.argv[3] || 'qa';
+const pages = process.argv[4] ? process.argv[4].split(',') : ['/', '/work/solvara-ai-workforce', '/work/ai-assist-funnel-builder', '/work/solvara-reserva', '/cv'];
+mkdirSync(OUT, { recursive: true });
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 for (const [vw, w, h] of [['desk', 1440, 900], ['mob', 390, 844]]) {
   for (const theme of ['light', 'dark']) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, colorScheme: theme, reducedMotion: 'reduce' });
@@ -18,7 +19,7 @@ for (const [vw, w, h] of [['desk', 1440, 900], ['mob', 390, 844]]) {
       const total = await page.evaluate(() => document.documentElement.scrollHeight);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       for (let y = 0, i = 0; y < total; y += 1800, i++) {
-        await page.screenshot({ path: `qa/${name}-${i}.png`, fullPage: true, clip: { x: 0, y, width: w, height: Math.min(1800, total - y) } });
+        await page.screenshot({ path: `${OUT}/${name}-${i}.png`, fullPage: true, clip: { x: 0, y, width: w, height: Math.min(1800, total - y) } });
       }
       console.log(name, total + 'px', overflow ? 'HORIZONTAL OVERFLOW' : '');
     }

@@ -455,7 +455,7 @@ body {
 }
 .float-a {
   left: -34px;
-  top: 14%;
+  bottom: 12%; /* di bawah logo & tagline pada foto potret */
   animation: bob 6s ease-in-out infinite;
 }
 .float-b {

@@ -45,6 +45,16 @@ export function BrowserFrame({ src, url, alt, priority }: { src: string; url: st
   );
 }
 
+/** Visual produk berdesain (sudah memuat bingkai aplikasi + kartu sorotan) — tanpa bingkai browser tambahan. */
+export function ShowcaseImage({ src, alt, priority }: { src: string; alt: string; priority?: boolean }) {
+  return (
+    <figure className="overflow-hidden rounded-2xl border border-line shadow-card">
+      {/* eslint-disable-next-line @next/next/no-img-element -- static export: gambar sudah dioptimasi saat build */}
+      <img src={src} alt={alt} width={1600} height={1000} loading={priority ? 'eager' : 'lazy'} decoding="async" className="block aspect-[16/10] h-auto w-full object-cover" />
+    </figure>
+  );
+}
+
 export function SkillIcon({ slug, name }: { slug: string | null; name: string }) {
   const d = slug ? (icons as Record<string, string>)[slug] : undefined;
   if (!d)

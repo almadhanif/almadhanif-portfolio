@@ -4,7 +4,7 @@ import { caseStudies } from '@/content/work';
 import { products } from '@/content/products';
 import { experience } from '@/content/experience';
 import { awards, certifications, otherWork, skills } from '@/content/more';
-import { ArrowIcon, BrowserFrame, Chips, ExternalIcon, SectionHeader, SkillIcon } from '@/components/ui';
+import { ArrowIcon, Chips, ExternalIcon, SectionHeader, ShowcaseImage, SkillIcon } from '@/components/ui';
 import { DownloadIcon } from '@/components/Nav';
 import { MorphTitle } from '@/components/PageTransition';
 
@@ -139,7 +139,7 @@ export function Products() {
               </div>
             </div>
             <a href={p.href} target="_blank" rel="noopener" aria-label={`Open ${p.name} (${p.url})`} className={i % 2 ? 'lg:order-1' : ''}>
-              <BrowserFrame src={p.img} url={p.url} alt={`${p.name} screenshot`} />
+              <ShowcaseImage src={p.img} alt={`${p.name} — live product preview (demo data)`} />
             </a>
           </li>
         ))}

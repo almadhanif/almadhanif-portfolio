@@ -19,7 +19,7 @@ export const products: Product[] = [
     eyebrow: 'Booking SaaS · Clinics & rentals',
     url: 'reserva.solvara-tech.com',
     href: 'https://reserva.solvara-tech.com',
-    img: '/img/reserva.webp',
+    img: '/img/hero-reserva.webp',
     desc: 'No-code booking funnels with live slots, online deposits, a customer portal and analytics.',
     points: [
       ['Zero double bookings', 'enforced by a Postgres exclusion constraint'],
@@ -35,7 +35,7 @@ export const products: Product[] = [
     eyebrow: 'Space leasing · Commercial areas',
     url: 'nata.solvara-tech.com',
     href: 'https://nata.solvara-tech.com',
-    img: '/img/nata.webp',
+    img: '/img/hero-nata.webp',
     desc: 'Lease tenant units straight from an interactive site map, with listings, brochures and an inquiry flow.',
     points: [
       ['Per-client terminology', 'so one codebase fits different industries'],
@@ -49,7 +49,7 @@ export const products: Product[] = [
     eyebrow: 'Workforce · Outsourcing & security',
     url: 'jaga.solvara-tech.com',
     href: 'https://jaga.solvara-tech.com',
-    img: '/img/jaga.webp',
+    img: '/img/hero-jaga.webp',
     desc: 'Field-workforce management with per-client work rules and contract expiry alerts.',
     points: [
       ['Geo-fenced attendance', 'that counts an overnight shift as one shift'],
@@ -63,7 +63,7 @@ export const products: Product[] = [
     eyebrow: 'School-meal logistics · MBG programme',
     url: 'sigap.solvara-tech.com',
     href: 'https://sigap.solvara-tech.com',
-    img: '/img/sigap.webp',
+    img: '/img/hero-sigap.webp',
     desc: 'Kitchens, schools, drivers and nutritionists in one multi-tenant platform, from menu costing to proof of delivery.',
     points: [
       ['7 role types', 'across foundation, kitchen and school'],
@@ -77,7 +77,7 @@ export const products: Product[] = [
     eyebrow: 'Price forecasting · Palm-oil FFB',
     url: 'solvara-tech.com/prakira-sawit',
     href: 'https://solvara-tech.com/prakira-sawit',
-    img: '/img/prakira.webp',
+    img: '/img/hero-prakira.webp',
     desc: 'Weekly FFB prices for 22 provinces with ranking, trend and a next-period projection with confidence bands.',
     points: [
       ['Provincial parity', 'computed from K-index and actual rendemen'],

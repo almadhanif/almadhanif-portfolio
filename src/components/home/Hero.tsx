@@ -4,7 +4,7 @@ import { DownloadIcon } from '@/components/Nav';
 import { ArrowIcon } from '@/components/ui';
 import { CountUp, HeroSpotlight } from './HeroFx';
 
-const ROTATING = ['RAG pipelines', 'AI assistants', 'SaaS products', 'microservices'];
+const ROTATING = ['RAG pipelines', 'multi-agent AI', 'AI assistants', 'SaaS products'];
 const SHIPPED_FOR = ['Openloop Health', 'Quill Learn', 'Fortech Indotama', 'Krakatau Jasa Industri', 'Pelindo (via KMPlus)', 'Hutama Karya', 'Naturindo'];
 
 /** Urutan muncul (stagger) lewat variabel --d; animasi murni CSS, mati saat prefers-reduced-motion. */

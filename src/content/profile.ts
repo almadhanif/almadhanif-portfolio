@@ -14,11 +14,11 @@ export const profile = {
   cvPath: '/Firman_Almadhani_Kurniawan_CV.pdf',
   photo: '/img/almadhani.webp',
   lead:
-    'Production AI for enterprise clients in the US, UK, Singapore and Indonesia — plus five live SaaS products I run at Solvara.',
+    'Production AI for enterprise clients in the US, UK, Singapore and Indonesia — plus five live SaaS products and a multi-agent AI workforce I built at Solvara.',
   summary: [
     'Tech Lead and Senior Fullstack Engineer with 3+ years building production AI systems. I own features from technical spike through privacy review, build, and post-deploy validation — most recently an AI editing assistant on Vertex AI, with the production model chosen through a 315-call evaluation harness.',
-    'Core strengths are RAG pipelines and LLM integration, microservice architecture, and making systems fast under real load. I work in English across US and European time zones and act as release gatekeeper for my teams.',
-    'Outside client work I founded Solvara, where I design, build and operate five live SaaS products and the infrastructure behind them on a single server.',
+    'Core strengths are RAG pipelines, multi-agent LLM systems, microservice architecture, and making systems fast under real load. I work in English across US and European time zones and act as release gatekeeper for my teams.',
+    'Outside client work I founded Solvara, where I design, build and operate five live SaaS products and the infrastructure behind them on a single server — and have moved from RAG to multi-agent systems with Solvara AI Workforce, a team of guarded AI agents for sales follow-up.',
   ],
   roles: [
     { label: 'Team Lead · Openloop Health', cc: 'US' },

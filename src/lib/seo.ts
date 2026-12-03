@@ -9,10 +9,10 @@ export const SITE_URL = 'https://almadhanif.solvara-tech.com';
 export const SITE_TITLE = 'Firman Almadhani Kurniawan — Senior Fullstack & AI Engineer';
 /** Maks 160 karakter (dijaga tes). */
 export const SITE_DESCRIPTION =
-  'Tech Lead & Senior Fullstack/AI Engineer in Jakarta building production RAG, LLM and SaaS systems for US, UK, Singapore and Indonesian clients.';
+  'Tech Lead & Senior Fullstack/AI Engineer in Jakarta building production RAG, multi-agent LLM and SaaS systems for US, UK, Singapore and Indonesian clients.';
 export const SITE_KEYWORDS = [
   'Firman Almadhani Kurniawan', 'Almadhani', 'Senior Fullstack Engineer', 'AI Engineer', 'Tech Lead',
-  'RAG pipeline', 'LLM integration', 'Next.js developer', 'remote fullstack developer Indonesia', 'Solvara',
+  'RAG pipeline', 'multi-agent AI', 'LLM integration', 'Next.js developer', 'remote fullstack developer Indonesia', 'Solvara',
 ];
 export const OG_IMAGE = { path: '/og/home.png', width: 1200, height: 630, alt: 'Firman Almadhani Kurniawan — Senior Fullstack & AI Engineer · Tech Lead' };
 
@@ -20,7 +20,7 @@ export const OG_IMAGE = { path: '/og/home.png', width: 1200, height: 630, alt: '
  * `lastmod` sitemap: tanggal terakhir isi situs berubah. Perbarui saat mengubah src/content.
  * Bukan waktu build — tanggal yang selalu "sekarang" membuat mesin pencari mengabaikan lastmod.
  */
-export const CONTENT_LAST_MODIFIED = '2026-10-22';
+export const CONTENT_LAST_MODIFIED = '2026-12-03';
 
 export const PUBLIC_PAGES = ['/', '/cv', ...caseStudies.map((c) => `/work/${c.slug}`)] as const;
 
@@ -52,7 +52,7 @@ export function person() {
       { '@type': 'Organization', '@id': SOLVARA_ORG_ID, name: 'Solvara Tech', url: profile.solvara },
       ...experience.filter((e) => e.current).map((e) => ({ '@type': 'Organization', name: e.org })),
     ],
-    knowsAbout: ['Retrieval-augmented generation', 'Large language models', 'Next.js', 'TypeScript', 'Microservices', 'PostgreSQL', 'DevOps'],
+    knowsAbout: ['Retrieval-augmented generation', 'Multi-agent systems', 'Large language models', 'Next.js', 'TypeScript', 'Microservices', 'PostgreSQL', 'DevOps'],
     award: awards.map((a) => `${a.place} — ${a.name}`),
   };
 }

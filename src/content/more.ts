@@ -33,7 +33,7 @@ export const otherWork = [
 
 // [nama, slug simple-icons atau null]; ikon diunduh saat build oleh scripts/icons.mjs
 export const skills: { group: string; items: [string, string | null][] }[] = [
-  { group: 'AI & ML', items: [['Vertex AI', 'googlecloud'], ['Gemini', 'googlegemini'], ['OpenAI', 'openai'], ['Ollama', 'ollama'], ['LangChain', 'langchain'], ['Qdrant · RAG', null], ['FinBERT', 'huggingface'], ['Prophet · XGBoost', null], ['MCP', 'modelcontextprotocol']] },
+  { group: 'AI & ML', items: [['Claude · Agent SDK', null], ['Multi-agent orchestration', null], ['Vertex AI', 'googlecloud'], ['Gemini', 'googlegemini'], ['OpenAI', 'openai'], ['Ollama', 'ollama'], ['LangChain', 'langchain'], ['Qdrant · RAG', null], ['FinBERT', 'huggingface'], ['Prophet · XGBoost', null], ['MCP', 'modelcontextprotocol']] },
   { group: 'Frontend', items: [['React', 'react'], ['Next.js', 'nextdotjs'], ['SvelteKit', 'svelte'], ['TypeScript', 'typescript'], ['Tailwind', 'tailwindcss'], ['TanStack Query', 'reactquery'], ['Zustand', null], ['Tiptap', null]] },
   { group: 'Backend', items: [['Node.js', 'nodedotjs'], ['Express', 'express'], ['FastAPI', 'fastapi'], ['Django', 'django'], ['Bun · Elysia', 'bun'], ['tRPC', 'trpc'], ['Prisma', 'prisma'], ['Drizzle', 'drizzle'], ['GraphQL', 'graphql']] },
   { group: 'Data & queues', items: [['PostgreSQL', 'postgresql'], ['PostGIS', null], ['TimescaleDB', 'timescale'], ['MySQL', 'mysql'], ['MongoDB', 'mongodb'], ['Redis', 'redis'], ['RabbitMQ', 'rabbitmq'], ['Celery', 'celery']] },

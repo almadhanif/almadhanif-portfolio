@@ -12,7 +12,7 @@ export const profile = {
   github: 'https://github.com/almadhanif',
   solvara: 'https://solvara-tech.com',
   cvPath: '/Firman_Almadhani_Kurniawan_CV.pdf',
-  photo: '/img/almadhani.webp',
+  photo: '/img/almadhani-portrait.webp',
   lead:
     'Production AI for enterprise clients in the US, UK, Singapore and Indonesia — plus five live SaaS products and a multi-agent AI workforce I built at Solvara.',
   summary: [

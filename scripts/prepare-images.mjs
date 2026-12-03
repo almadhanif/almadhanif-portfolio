@@ -31,7 +31,7 @@ await sharp('assets/raw/Executive Portrait at Solvara Technology.png')
   .extract({ left: 60, top: 0, width: 1203, height: 1203 })
   .resize(720)
   .webp({ quality: 85 })
-  .toFile(`${OUT}/almadhani.webp`);
+  .toFile(`${OUT}/almadhani-portrait.webp`);
 
 // Visual hero produk (sama dengan hero solvara-tech.com, 2000×1250 sudah berbingkai) → langsung dipakai
 for (const k of ['reserva', 'nata', 'jaga', 'sigap', 'prakira']) {

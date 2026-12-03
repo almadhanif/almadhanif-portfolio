@@ -6,7 +6,7 @@ import { caseStudies } from '../src/content/work.ts';
 import { profile } from '../src/content/profile.ts';
 
 mkdirSync('public/og', { recursive: true });
-const photo = `data:image/webp;base64,${readFileSync('public/img/almadhani.webp').toString('base64')}`;
+const photo = `data:image/webp;base64,${readFileSync('public/img/almadhani-portrait.webp').toString('base64')}`;
 const logo = readFileSync('design/logo/kit/al-lockup-reversed.svg', 'utf8').replace('<svg', '<svg class="logo" height="44"');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 

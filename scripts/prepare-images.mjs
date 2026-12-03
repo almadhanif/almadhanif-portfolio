@@ -26,10 +26,19 @@ for (const [name, c] of Object.entries(shots)) {
   console.log('ok', name);
 }
 
-await sharp('assets/raw/photo.jpeg')
-  .extract({ left: 90, top: 40, width: 860, height: 860 })
+// Foto profil: "Executive Portrait at Solvara Technology" (crop persegi, wajah di tengah)
+await sharp('assets/raw/Executive Portrait at Solvara Technology.png')
+  .extract({ left: 60, top: 0, width: 1203, height: 1203 })
   .resize(720)
   .webp({ quality: 85 })
   .toFile(`${OUT}/almadhani.webp`);
+
+// Visual hero produk (sama dengan hero solvara-tech.com, 2000×1250 sudah berbingkai) → langsung dipakai
+for (const k of ['reserva', 'nata', 'jaga', 'sigap', 'prakira']) {
+  await sharp(`assets/raw/hero-${k}.webp`).resize(1600).webp({ quality: 84 }).toFile(`${OUT}/hero-${k}.webp`);
+}
+// Markas Solvara AI Workforce (mode rekam 1920×1080, data simulasi); klip loop: public/video/markas-demo.webm
+await sharp('assets/raw/markas-workforce.png').resize(1600).webp({ quality: 86 }).toFile(`${OUT}/markas-workforce.webp`);
+await sharp('assets/raw/markas-workforce.png').resize(1200).webp({ quality: 82 }).toFile(`${OUT}/markas-workforce-sm.webp`);
 await sharp('assets/raw/solvara-icon.png').resize(96).png().toFile(`${OUT}/solvara-icon.png`);
 console.log('ok photo, icon');

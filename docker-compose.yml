@@ -9,6 +9,9 @@ services:
     container_name: almadhanif-web
     restart: unless-stopped
     mem_limit: 64m
+    # Halaman pribadi di luar repo (tidak di-commit): file di server, dilayani di /p/<nama>/.
+    volumes:
+      - ${PRIVATE_DIR:-/opt/apps/solvara/almadhanif-private}:/srv/p:ro
     networks: [web]
     healthcheck:
       test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:8080/']

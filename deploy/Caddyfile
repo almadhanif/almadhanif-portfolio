@@ -22,6 +22,17 @@
 	@pdf path *.pdf
 	header @pdf Cache-Control "public, max-age=86400"
 
+	# Halaman pribadi (folder server, bukan dari repo): jangan diindeks, jangan di-cache lama.
+	@private path /p/*
+	header @private {
+		X-Robots-Tag "noindex, nofollow, noarchive"
+		Cache-Control "no-cache"
+	}
+
+	# /p/<nama> tanpa garis miring → /p/<nama>/ supaya path relatif halaman tetap benar.
+	@pdir path_regexp ^/p/[^/.]+$
+	redir @pdir {path}/ 308
+
 	try_files {path} {path}.html {path}/index.html
 	file_server
 	handle_errors 404 {
